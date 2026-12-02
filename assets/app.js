@@ -473,9 +473,17 @@
 
   function openNodeSheet(nodeId) {
     const p = prof(), pr = state.profiles[p.id];
-    let unit, node;
-    p.units.forEach((u) => u.lessons.forEach((l) => { if (l.id === nodeId) { unit = u; node = l; } }));
+    let unit, node, nodeIdx = -1;
+    p.units.forEach((u) => u.lessons.forEach((l, i) => { if (l.id === nodeId) { unit = u; node = l; nodeIdx = i; } }));
     if (!node) return;
+    const map = buildMap(p, pr);
+    let row = null;
+    map.forEach((s) => s.units.forEach((r) => { if (r.unit.id === unit.id) row = r; }));
+    const prevDone = nodeIdx <= 0 || nodeState(pr, unit.lessons[nodeIdx - 1].id).done;
+    if (!row || !row.unlocked || !prevDone) {
+      toast("🔒 앞 레슨을 먼저 완료해야 열려요");
+      return;
+    }
     const st = nodeState(pr, node.id);
     const next = !st.s1 ? 1 : !st.s2 ? 2 : !st.s3 ? 3 : 0;
     const stages = [1, 2, 3].map((s) => {
