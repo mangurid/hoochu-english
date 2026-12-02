@@ -221,7 +221,12 @@
     return { type: "fill", card, before, after, punct, answer: core, options: shuffle([core].concat(others.slice(0, 2))), tokens };
   }
   function buildMatch(focus, pool) {
-    const picks = uniqBy([].concat(focus, shuffle(pool)), (c) => c.en).slice(0, 4);
+    const picks = [];
+    for (const c of [].concat(focus, shuffle(pool))) {
+      if (picks.length >= 4) break;
+      if (picks.some((p) => p.en === c.en || p.ko === c.ko)) continue;
+      picks.push(c);
+    }
     return { type: "match", card: picks[0], pairs: picks.map((c) => ({ en: c.en, ko: c.ko })) };
   }
   function buildSpeak(card) { return { type: "speak", card }; }
