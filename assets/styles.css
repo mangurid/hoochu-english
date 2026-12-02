@@ -1069,3 +1069,6 @@ h1, h2, h3, p { margin: 0; }
 .screen.daily-intro { justify-content: flex-start; }
 .screen.daily-intro .di-art { margin-top: auto; }
 .screen.daily-intro .di-text { margin-bottom: auto; }
+
+.float-badge { padding: 7px 3px 8px; }
+.float-badge .fb-tag { font-size: 10px; padding: 1px 7px; line-height: 1.5; }

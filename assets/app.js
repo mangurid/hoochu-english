@@ -1286,9 +1286,10 @@
 
   function startSession(cfg) {
     const qs = cfg.questions.slice();
-    // 하드 모드: 진행률 70% 지점부터 하드, 마지막 1~2문제는 직접 말하기/번역 문제로
-    const hardAt = qs.length >= 6 ? Math.max(3, Math.ceil(qs.length * 0.72)) : qs.length;
-    if (qs.length >= 4) {
+    // 하드 모드: 레슨(스테이지·레전더리)에서만, 진행률 70% 지점부터
+    const allowHard = cfg.mode === "stage" || cfg.mode === "legendary";
+    const hardAt = allowHard && qs.length >= 6 ? Math.max(3, Math.ceil(qs.length * 0.72)) : qs.length;
+    if (allowHard && qs.length >= 4) {
       const n = qs.length >= 7 ? 2 : 1;
       for (let k = 0; k < n; k++) {
         let i = qs.length - 1 - k;
@@ -1306,7 +1307,7 @@
       correctFirst: 0, initial: cfg.questions.length, combo: 0, maxCombo: 0,
       hearts: cfg.noHearts ? null : pp().hearts, noHearts: !!cfg.noHearts,
       startedAt: Date.now(), finished: false, title: cfg.title || "",
-      hardAt: qs.length >= 6 ? hardAt : null, hardShown: false, speakXp: 0
+      hardAt: allowHard && qs.length >= 6 ? hardAt : null, hardShown: false, speakXp: 0
     };
     cur = null;
     lessonShell(cfg.label);
