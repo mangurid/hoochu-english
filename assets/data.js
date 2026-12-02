@@ -670,3 +670,183 @@ window.HOOCHU_DATA = {
     }
   ]
 };
+
+/* ============================================================
+   2026-12 업그레이드 — 캐릭터 · 코스튬 · 월간 파티 · 일일 보상 · 그림 단어 · 문장 패턴
+   (듀오링고 스크린샷 IMG_7058·7060·7061·7062·7067·7068 참고)
+   ============================================================ */
+(function () {
+  const D = window.HOOCHU_DATA;
+
+  /* 화면에 나오는 친구들: 프로필별 대화 상대 캐릭터 */
+  D.chars = {
+    dog: { name: "콩이", kind: "dog" },
+    fox: { name: "레아", kind: "fox" },
+    human: { name: "제니", kind: "human" },
+    owl: { name: "후추", kind: "owl" }
+  };
+  D.profileChar = { hong: "dog", seul: "fox", mom: "human" };
+
+  /* 코스튬 수트: 파티 로드맵에서 하루씩 받아 아바타에게 입혀요 */
+  D.costumes = [
+    { id: "monster", name: "몬스터볼 수트", suit: "#e8423f", trim: "#ffffff", hat: "⚡", badge: "★" },
+    { id: "farape", name: "페라페 수트", suit: "#2fb7c9", trim: "#ffd23f", hat: "🐦", badge: "♪" },
+    { id: "ninja", name: "닌자 수트", suit: "#2e3b46", trim: "#9be34a", hat: "🥷", badge: "忍" },
+    { id: "santa", name: "산타 수트", suit: "#d92b2b", trim: "#ffffff", hat: "🎅", badge: "★" },
+    { id: "space", name: "우주비행사 수트", suit: "#ce82ff", trim: "#e9f4ff", hat: "🚀", badge: "✦" }
+  ];
+
+  /* 2×2 그림 카드에 쓸 단어 (art 키는 app.js 그림 상자와 연결) */
+  D.pictures = [
+    { en: "bag", ko: "가방", art: "bag" },
+    { en: "red", ko: "빨간색", art: "red" },
+    { en: "skirt", ko: "치마", art: "skirt" },
+    { en: "green", ko: "초록색", art: "green" },
+    { en: "apple", ko: "사과", art: "apple" },
+    { en: "cat", ko: "고양이", art: "cat" },
+    { en: "dog", ko: "강아지", art: "dog" },
+    { en: "book", ko: "책", art: "book" },
+    { en: "pencil", ko: "연필", art: "pencil" },
+    { en: "pizza", ko: "피자", art: "pizza" },
+    { en: "sun", ko: "해", art: "sun" },
+    { en: "cloud", ko: "구름", art: "cloud" },
+    { en: "ball", ko: "공", art: "ball" },
+    { en: "hat", ko: "모자", art: "hat" },
+    { en: "shoes", ko: "신발", art: "shoes" },
+    { en: "water", ko: "물", art: "water" },
+    { en: "ice cream", ko: "아이스크림", art: "icecream" },
+    { en: "tree", ko: "나무", art: "tree" },
+    { en: "car", ko: "자동차", art: "car" },
+    { en: "house", ko: "집", art: "house" },
+    { en: "store", ko: "가게", art: "store" }
+  ];
+
+  /* 3줄 빈칸 '새로운 패턴' 문제 */
+  D.patterns = [
+    {
+      id: "color-clothes", unit: "옷과 색깔",
+      rows: [
+        { pre: "This jacket is ", kw: "green", post: "." },
+        { pre: "I like ", kw: "that green", post: " jacket." },
+        { pre: "I like ", post: " hat." }
+      ],
+      options: ["white", "that white"], answer: "that white",
+      tip: "색깔 말은 명사 바로 앞에 와요. that green hat 처럼 [that + 색 + 물건] 순서예요."
+    },
+    {
+      id: "color-ball", unit: "색깔",
+      rows: [
+        { pre: "The ball is ", kw: "red", post: "." },
+        { pre: "I like ", kw: "that red", post: " ball." },
+        { pre: "I want ", post: " bag." }
+      ],
+      options: ["that red", "this reds"], answer: "that red",
+      tip: "this 는 가까이, that 은 조금 멀리 있는 것을 가리켜요."
+    },
+    {
+      id: "plural", unit: "복수형",
+      rows: [
+        { pre: "I like ", kw: "cats", post: "." },
+        { pre: "I like ", kw: "these cute", post: " cats." },
+        { pre: "I like ", post: " dogs." }
+      ],
+      options: ["these cute", "this cute"], answer: "these cute",
+      tip: "여러 마리면 these, 한 마리면 this 예요."
+    },
+    {
+      id: "want", unit: "음식",
+      rows: [
+        { pre: "I want ", kw: "pizza", post: "." },
+        { pre: "I want ", kw: "that big", post: " pizza." },
+        { pre: "I want ", post: " apple." }
+      ],
+      options: ["that big", "those big"], answer: "that big",
+      tip: "한 개면 that big apple, 여러 개면 those big apples 예요."
+    },
+    {
+      id: "weather", unit: "날씨",
+      rows: [
+        { pre: "It is ", kw: "sunny", post: "." },
+        { pre: "It is ", kw: "sunny and warm", post: " today." },
+        { pre: "It is ", post: " and warm today." }
+      ],
+      options: ["cloudy", "clouds"], answer: "cloudy",
+      tip: "날씨는 It is + 형용사 로 말해요. cloud 는 명사, cloudy 가 날씨 말이에요."
+    },
+    {
+      id: "can", unit: "할 수 있는 일",
+      rows: [
+        { pre: "I can ", kw: "swim", post: "." },
+        { pre: "I can swim ", kw: "very well", post: "." },
+        { pre: "I can ", post: " very well." }
+      ],
+      options: ["dance", "dancing"], answer: "dance",
+      tip: "can 뒤에는 동사 원형이 와요. dancing 이 아니라 dance!"
+    },
+    {
+      id: "because", unit: "이유 말하기",
+      rows: [
+        { pre: "I like ", kw: "pizza", post: "." },
+        { pre: "I like pizza ", kw: "because", post: " it's yummy." },
+        { pre: "I like soccer ", post: " it's fun." }
+      ],
+      options: ["because", "but"], answer: "because",
+      tip: "이유를 붙일 때는 because, 반대되는 말을 이을 때는 but 이에요."
+    },
+    {
+      id: "feel", unit: "기분",
+      rows: [
+        { pre: "I am ", kw: "happy", post: "." },
+        { pre: "I am happy ", kw: "today", post: "." },
+        { pre: "I am ", post: " today." }
+      ],
+      options: ["sleepy", "sleep"], answer: "sleepy",
+      tip: "기분은 I am + 형용사. sleep 은 동사라서 I am sleep 이라고 하지 않아요."
+    }
+  ];
+
+  /* 월간 이벤트 로드맵 (맵 왼쪽 '12월 파티 · 27일' 배지) */
+  D.party = {
+    key: "2026-12",
+    month: 12,
+    day: 27,
+    startDay: 1,
+    title: "후추의 12월 파티",
+    days: [
+      { day: 1, type: "costume", name: "몬스터볼 수트", costume: "monster" },
+      { day: 2, type: "gems", amount: 20, name: "보석 20개" },
+      { day: 3, type: "costume", name: "페라페 수트", costume: "farape" },
+      { day: 4, type: "chest", tier: "rare", name: "희귀 보상", gems: 25 },
+      { day: 5, type: "costume", name: "닌자 수트", costume: "ninja" },
+      { day: 6, type: "chest", tier: "epic", name: "역대급 보상", gems: 35 },
+      { day: 7, type: "costume", name: "산타 수트", costume: "santa" },
+      { day: 8, type: "costume", name: "우주비행사 수트", costume: "space" }
+    ]
+  };
+
+
+  /* 그림 보고 문장 완성 ('문장을 완성하세요') */
+  D.picSentences = [
+    { art: "jacket", before: "How much is that green", answer: "jacket", after: "?", options: ["pet", "house", "doctor"] },
+    { art: "bag", before: "This is my new", answer: "bag", after: ".", options: ["book", "sun", "water"] },
+    { art: "hat", before: "I like that", answer: "hat", after: ".", options: ["cat", "car", "house"] },
+    { art: "skirt", before: "Her", answer: "skirt", after: " is blue.", options: ["apple", "tree", "ball"] },
+    { art: "apple", before: "I want a red", answer: "apple", after: ".", options: ["pizza", "book", "cloud"] },
+    { art: "pizza", before: "Let's eat", answer: "pizza", after: " together.", options: ["water", "shoes", "tree"] },
+    { art: "book", before: "I read a", answer: "book", after: " every day.", options: ["hat", "dog", "car"] },
+    { art: "shoes", before: "Put on your", answer: "shoes", after: ".", options: ["sun", "pizza", "cat"] },
+    { art: "water", before: "Can I have a glass of", answer: "water", after: "?", options: ["ball", "book", "tree"] },
+    { art: "cat", before: "The", answer: "cat", after: " is sleeping.", options: ["house", "apple", "car"] }
+  ];
+
+  /* 일일 보상 타임라인 (보라색 '받기' 보물상자 배지) */
+  D.daily = [
+    { day: 1, type: "gems", amount: 10, name: "보석 10개" },
+    { day: 2, type: "chest", tier: "epic", gems: 30, name: "역대급 보상" },
+    { day: 3, type: "gems", amount: 20, name: "보석 20개" },
+    { day: 4, type: "chest", tier: "rare", gems: 25, name: "희귀 보상" },
+    { day: 5, type: "boost", amount: 10, name: "XP 부스트" },
+    { day: 6, type: "gems", amount: 30, name: "보석 30개" },
+    { day: 7, type: "chest", tier: "mega", gems: 50, name: "메가 보상" }
+  ];
+})();

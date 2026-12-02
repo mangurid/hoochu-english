@@ -1,11 +1,12 @@
 /* 후추 잉글리시 — 오프라인 캐시 (network-first, fallback to cache) */
-const CACHE = "hoochu-english-v1";
+const CACHE = "hoochu-english-v2";
 const SHELL = [
   "./",
   "./index.html",
   "./assets/styles.css",
   "./assets/data.js",
   "./assets/app.js",
+  "./assets/audio/manifest.js",
   "./assets/fonts/nunito-var.woff2",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
