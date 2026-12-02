@@ -1420,7 +1420,9 @@
         <button class="speaker" data-say="${esc(q.card.en)}" data-rate="1">🔊</button>
         <button class="speaker slow" data-say="${esc(q.card.en)}" data-rate="slow">🐢</button>
       </div>
-      <div class="options">${q.options.map((o, i) => `<button class="option" data-opt="${esc(o)}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join("")}</div>`;
+      <div class="options">${q.options.map((o, i) => `<button class="option" data-opt="${esc(o)}"><span class="num">${i + 1}</span>${esc(o)}</button>`).join("")}</div>
+      ${S.soundHintShown ? "" : `<div class="sound-hint">🔈 소리가 안 들리면 아이폰 무음 모드를 꺼 주세요</div>`}`;
+    S.soundHintShown = true;
     $$(".speaker", body).forEach((b) => b.addEventListener("click", () => speakText(b.dataset.say, b.dataset.rate === "slow")));
     $$(".option", body).forEach((b) => b.addEventListener("click", () => {
       if (cur.resolved) return;
